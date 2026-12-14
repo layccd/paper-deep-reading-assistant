@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper Reading (Brief / Detailed)"
+  short_description: "证据可追溯的单篇论文精读：默认简略版，可另产出逐章对照详细版"
+  default_prompt: "Use $paper-reading-skill to produce a brief evidence-traceable paper report as an HTML file, keeping Markdown only as a source file. When the user explicitly asks for a detailed version, produce a separate detailed HTML report with motivation, marginal contribution and its boundary, chapter-by-chapter reading along the author's argument flow, multiple full-paragraph original-text boxes paired with annotated Chinese translations, collapsible derivations for core equations, figure explanations embedded in the argument, and future directions with comparable work."
