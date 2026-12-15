@@ -145,6 +145,14 @@ def main() -> int:
     ann_spans = len(re.findall(r'class="anno"', raw))
     check(orig == 0 or ann_spans > 0, f"特殊注解标记存在（{ann_spans}）", "使用对照框但未发现 anno 注解标记")
 
+    # --- Formula reference tooltips ---
+    refs = len(re.findall(r'class="[^"]*\bformula-ref\b[^"]*"', raw))
+    popups = len(re.findall(r'class="[^"]*\bformula-popup\b[^"]*"', raw))
+    check(refs == popups, f"公式引用浮层成对（{refs}）", f"公式引用 {refs} 个、浮层 {popups} 个，数量不一致")
+    popup_bodies = re.findall(r'class="[^"]*\bformula-popup\b[^"]*"[^>]*>([\s\S]*?)</span>', raw)
+    empty_popups = [i for i, body in enumerate(popup_bodies, 1) if "$" not in body and "<math" not in body]
+    check(not empty_popups, f"公式引用浮层均含公式（{len(popup_bodies)}）", f"以下浮层缺少公式: {empty_popups}")
+
     # --- Image paths ---
     root = Path(args.root) if args.root else path.parent
     imgs = re.findall(r'<img[^>]+src="([^"]+)"', raw, re.IGNORECASE)

@@ -141,7 +141,7 @@ Motivation 不是摘要改写。它要解释“为什么这篇论文会被写出
 <div class="doc-box annotated">
 <p class="box-label">带注解的翻译</p>
 
-准确、通顺的中文翻译，把注解直接写入特殊括号，例如……〔<span class="anno">这里放针对该处理解门槛与推理作用的解释</span>〕。正文普通括号 `（…）` 保持不变，不得混用。
+准确、通顺的中文翻译，把注解直接写入特殊括号，例如……〔<span class="anno">这里放针对该处理解门槛与推理作用的解释</span>〕。提到“式 (2)”时写成 <span class="formula-ref">式 (2)<span class="formula-popup" aria-hidden="true">$y = \beta_0 + \beta_1 x$</span></span>，悬停显示原式。正文普通括号 `（…）` 保持不变，不得混用。
 
 </div>
 ```
@@ -155,6 +155,7 @@ Motivation 不是摘要改写。它要解释“为什么这篇论文会被写出
 - 一对框对应一个论证单元：原文框内可放 1–3 个相邻的自然段落，**每段必须保持原文连续完整**，不得只摘取其中若干句子；译文注解框按相同顺序逐段给出译文与注解。不得把全文所有原文集中到一个框，也不得把译文与原文混在同一框。
 - 摘录按原文出现顺序排列，覆盖该节全部关键段落；非关键过渡段、重复说明与纯背景铺垫可删除，但不能跳过承载 Claim、假设、推导转折、关键结果或结论边界的句子。若整章只出现一个原文框，交付前应重新检查是否把“筛选”误做成了“压缩”。
 - 若原文为图表或公式，不放进对照框，改按第 8、9 节处理。
+- 译文或注解提到“式 (n)”时，用 `<span class="formula-ref">式 (n)<span class="formula-popup" aria-hidden="true">$原公式$</span></span>` 包裹；浮层内必须是单行、与正文该公式逐字一致的 LaTeX。禁止只写裸文本“式 (n)”而不带浮层。
 
 避免把对照框写成全文翻译。选择标准是：删掉该段会破坏论证链，则该段必须进框。
 
@@ -263,3 +264,22 @@ Motivation 不是摘要改写。它要解释“为什么这篇论文会被写出
 - 交付前检查：无 `{{...}}` 占位符、无残留模板标记、公式分隔符成对、所有图片相对路径存在、Claim 总表与附录 D 一一对应。
 - **公式转义风险（高频错误）**：Markdown → HTML 转换会破坏公式内的部分字符。公式中裸 `<` / `>` 会被转成 `&lt;` / `&gt;`，必须写成 `\lt` / `\gt`；连续星号 `^{**}` 会被解析成 `^{<em><strong>}`，显著性星号须写成 `^{\ast}` / `^{\ast\ast}`。同理，公式内不得出现裸 `&`、`<sub>`/`<sup>` 类 HTML 标签。禁止在公式块内使用中文注释，避免被当作正文解析。
 - **强制公式校验**：HTML 生成后必须运行 `scripts/validate_html_math.py --input <报告.html>`，检查 MathJax 配置、分隔符配对、HTML 实体/标签/中文残留、`\begin{...}` 配对、`<details>` 成对、对照框数量、图片路径。出现任何 FAIL 必须修复 Markdown 源或转换脚本，重新生成并重新校验；PASS 后方可交付，WARN 需人工确认。
+
+- **公式引用悬停浮层（内联 CSS，必须使用）**：所有“式 (n)”引用共用下列样式，浏览器版与 Zotero 离线版都不依赖 JavaScript：
+
+```css
+.formula-ref { position: relative; display: inline-block; color: #1d4ed8; border-bottom: 1px dashed #93c5fd; cursor: help; }
+.formula-popup {
+  display: none; position: absolute; left: 50%; bottom: calc(100% + 6px);
+  transform: translateX(-50%); z-index: 20; min-width: max-content;
+  max-width: min(90vw, 42rem); padding: 6px 10px;
+  background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1;
+  border-radius: 6px; box-shadow: 0 6px 18px rgba(15, 23, 42, .18);
+  white-space: nowrap; font-size: .95em;
+}
+.formula-ref:hover .formula-popup,
+.formula-ref:focus-within .formula-popup { display: block; }
+@media print { .formula-ref .formula-popup { display: none; } }
+```
+
+浮层内容用单行 `$...$`，MathJax 会渲染；Zotero 离线版经 `latex_to_mathml.py` 转换后同一位置变成 MathML，行为保留。`validate_html_math.py` 会核对 `formula-ref` 与 `formula-popup` 成对且浮层非空。

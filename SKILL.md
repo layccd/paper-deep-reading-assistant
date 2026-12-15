@@ -156,6 +156,17 @@ python3 "<skill 根目录>/scripts/latex_to_mathml.py" "<报告.html>" "<报告>
 - 交付时在回复中同时给出两个 HTML 文件：浏览器版（MathJax）与 Zotero 离线版（MathML）；原简略版/详细版文件保持不变，离线版为另存文件，不覆盖主报告。
 - 该纪律与报告深度（简略/详细）无关，凡正文含数学公式即适用。
 
+**公式引用悬停显示（强制交互纪律）。** 正文、译文框和注解中凡写成“式 (n)”并指向报告中某条公式时，不得只留纯文本编号，必须做成可悬停查看原公式的引用：
+
+```html
+<span class="formula-ref">式 (2)<span class="formula-popup" aria-hidden="true">$y = \beta_0 + \beta_1 x + \varepsilon$</span></span>
+```
+
+- 浮层内的 LaTeX 必须与该编号对应的公式**逐字一致**，使用单行 `$...$`，不得换行、不得用 `\tag{}`、不得改写或简化；鼠标悬停或键盘聚焦引用时显示渲染后的公式。
+- 详细版“带注解的翻译”框中**必须使用**该标记：译文或注解提到“式 (n)”时按上述结构包裹，使读者不必回翻即可看到原式。简略版正文的公式引用同样适用。
+- CSS 由报告内联提供（见 `references/detailed-report-guidelines.md` §12），不依赖 JavaScript。含公式的 Zotero 离线版经 `latex_to_mathml.py` 转换后，浮层内的 `$...$` 变为 MathML，悬停行为在离线版同样保留。
+- `validate_html_math.py` 会检查 `formula-ref` 与 `formula-popup` 数量一致且浮层内确有公式；不一致或浮层为空必须修复后交付。
+
 ### 表格
 
 实验丰富的方法、系统或实证论文，正文通常保留 2–4 张最能建立理解或改变判断的精简表：

@@ -9,11 +9,11 @@ import fitz
 from common import get_workspace, write_json
 
 IMG_EXTS = {".pdf", ".png", ".jpg", ".jpeg", ".eps"}
-GRAPHICS_RE = re.compile(r'\\includegraphics(?:\\[[^\\]]*\\])?\\{([^}]+)\\}')
-OVERPIC_BEGIN_RE = re.compile(r'\\begin\\{overpic\\}(?:\\[[^\\]]*\\])?\\{([^}]+)\\}', re.S)
+GRAPHICS_RE = re.compile(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}')
+OVERPIC_BEGIN_RE = re.compile(r'\\begin\{overpic\}(?:\[[^\]]*\])?\{([^}]+)\}', re.S)
 OVERPIC_END = r'\end{overpic}'
-PUT_RE = re.compile(r'\\put\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)\s*\\{', re.S)
-CAPTION_RE = re.compile(r'\\caption(?:\\[[^\\]]*\\])?\\{(.+?)\\}', re.S)
+PUT_RE = re.compile(r'\\put\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)\s*\{', re.S)
+CAPTION_RE = re.compile(r'\\caption(?:\[[^\]]*\])?\{(.+?)\}', re.S)
 LABEL_RE = re.compile(r'\\label\\{([^}]+)\\}')
 SECTION_RE = re.compile(r'\\(section|subsection|subsubsection)\{(.+?)\}')
 INCLUDE_RE = re.compile(r'\\(input|include)\{([^}]+)\}')
@@ -36,9 +36,9 @@ def find_matching_brace(text: str, start: int):
 
 def unwrap_latex_command(text: str, command: str, leading_arg: bool = False):
     if leading_arg:
-        pattern = re.compile(rf"\\{command}\\{{([^{{}}]+)\\}}\\{{")
+        pattern = re.compile(rf"\\{command}\{{([^{{}}]+)\}}\{{")
     else:
-        pattern = re.compile(rf"\\{command}\\{{")
+        pattern = re.compile(rf"\\{command}\{{")
     match = pattern.search(text)
     if not match:
         return text, None

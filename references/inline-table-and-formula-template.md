@@ -40,6 +40,8 @@ $$ ... $$
 
 如果 toy example 比公式本身更复杂，省略 toy example，改用定性例子。
 
+- 正文、译文和注解中提到“式 (n)”时，一律使用可悬停显示原公式的引用标记，不得只写裸文本编号；写法见 `references/detailed-report-guidelines.md` §12。
+
 ## 3. Markdown 数学兼容
 
 - 行内数学使用 `$...$`。

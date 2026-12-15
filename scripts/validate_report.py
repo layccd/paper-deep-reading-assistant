@@ -59,6 +59,14 @@ LINK_SECTION_PATTERNS = [
     r"^- Cool Papers 链接：https://papers\.cool/arxiv/\d{4}\.\d{4,5}v\d+$",
 ]
 
+LOCAL_PDF_LINK_SECTION_PATTERNS = [
+    r"^- 原始输入链接：https://doi\.org/10\.\d{4,9}/\S+$",
+    r"^- 最终使用的 arXiv 版本化 ID：不适用（本地 PDF）$",
+    r"^- 原论文 arXiv 链接：不适用（本地 PDF，未检索 arXiv）$",
+    r"^- 幻觉翻译链接（hjfy）：不适用（本地 PDF）$",
+    r"^- Cool Papers 链接：不适用（本地 PDF）$",
+]
+
 
 def extract_arxiv_id(text: str) -> str:
     match = ARXIV_ID_RE.search(text)
@@ -143,10 +151,15 @@ def validate_report(text: str, final: bool = False) -> tuple[list[str], list[str
 
     link_section = extract_section(text, "### 0.6 论文与链接", "## ")
     link_bullets = re.findall(r"(?m)^- .+$", link_section)
-    for pattern in LINK_SECTION_PATTERNS:
+    link_patterns = (
+        LOCAL_PDF_LINK_SECTION_PATTERNS
+        if "不适用（本地 PDF" in link_section
+        else LINK_SECTION_PATTERNS
+    )
+    for pattern in link_patterns:
         if not re.search(pattern, link_section, re.MULTILINE):
             errors.append(f"0.6 论文与链接未按固定格式填写：{pattern}")
-    if len(link_bullets) != len(LINK_SECTION_PATTERNS):
+    if len(link_bullets) != len(link_patterns):
         errors.append("0.6 论文与链接必须且只能包含五行固定字段。")
 
     appendix_start = text.find("## 附录 A：完整证据与结果")

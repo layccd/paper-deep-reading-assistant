@@ -52,7 +52,7 @@
 <div class="doc-box annotated">
 <p class="box-label">带注解的翻译</p>
 
-这是第一段译文，其中把注解直接写入特殊括号〔<span class="anno">按数量经济学学硕知识容量解释理解门槛与推理作用</span>〕，不再单独标明译文或注解。
+这是第一段译文，其中把注解直接写入特殊括号〔<span class="anno">按数量经济学学硕知识容量解释理解门槛与推理作用</span>〕，不再单独标明译文或注解。提到“式 (2)”时写成 <span class="formula-ref">式 (2)<span class="formula-popup" aria-hidden="true">$y = \beta_0 + \beta_1 x$</span></span>，鼠标悬停显示原公式。
 
 这是第二段译文〔<span class="anno">注解直接放在相关词句之后</span>〕。
 
